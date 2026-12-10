@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.2
+
+- Moved the five LTE sections to the top, in line with the Baiamonte AIS and ADS-B apps.
+- Shortened the overview banner and tightened the summary and quick actions to show network status sooner.
+- Kept refresh, theme switching, and the existing LTE operations unchanged.
+
 ## 1.0.1
 
 - Consolidated the responsive navigation into an iOS-style bottom tab bar with Apple safe-area padding and full-width constraints.
