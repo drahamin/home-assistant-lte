@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="static/app.css">
   <link rel="stylesheet" href="static/polish.css">
   <link rel="stylesheet" href="static/suite.css">
+  <link rel="stylesheet" href="static/top-nav.css">
 </head>
 <body>
   <svg class="svg-sprite" aria-hidden="true"><defs>
@@ -40,24 +41,27 @@
     <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
   </defs></svg>
   <div class="shell">
-    <aside>
-      <div class="brand"><span class="brandmark"><img src="static/brand-icon.png" alt=""></span><div><strong>Baiamonte LTE</strong><small>Vineyard operations</small></div></div>
-      <nav>
-        <button class="nav active" data-page="overview"><svg><use href="#i-grid"></use></svg>Overview</button>
+    <div class="dashboard-top">
+      <header class="masthead">
+        <div class="brand"><span class="brandmark"><img src="static/brand-icon.png" alt=""></span><div><strong>Baiamonte LTE</strong><small>Vineyard operations</small></div></div>
+        <div class="network-id">Estate network <b>{{ config.mcc }}-{{ config.mnc }} · TAC {{ config.tac }}</b></div>
+        <div class="header-tools"><span class="last-check" id="last-checked">Not checked yet</span><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Use dark mode" aria-pressed="false"><svg><use id="theme-icon" href="#i-moon"></use></svg><span id="theme-label">Dark</span></button><button class="refresh" id="refresh" aria-label="Refresh network status"><svg><use href="#i-refresh"></use></svg><span>Refresh</span></button></div>
+      </header>
+      <nav aria-label="LTE sections">
+        <button class="nav active" data-page="overview" aria-current="page"><svg><use href="#i-grid"></use></svg>Overview</button>
         <button class="nav" data-page="ues"><svg><use href="#i-camera"></use></svg>Devices</button>
         <button class="nav" data-page="bts"><svg><use href="#i-tower"></use></svg>Radio site</button>
         <button class="nav" data-page="sim"><svg><use href="#i-sim"></use></svg>SIM workbench</button>
         <button class="nav" data-page="diagnostics"><svg><use href="#i-activity"></use></svg>Network care</button>
       </nav>
-      <div class="lab-note"><span class="pulse"></span><div><b>Estate network</b><small>{{ config.mcc }}-{{ config.mnc }} · TAC {{ config.tac }}</small></div></div>
-    </aside>
+    </div>
     <main>
-      <header><div><p class="eyebrow">TENUTA BAIAMONTE · PRIVATE ESTATE NETWORK</p><h1 id="page-title">Vineyard network</h1></div><div class="header-tools"><span class="last-check" id="last-checked">Not checked yet</span><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Use dark mode" aria-pressed="false"><svg><use id="theme-icon" href="#i-moon"></use></svg><span id="theme-label">Dark</span></button><button class="refresh" id="refresh" aria-label="Refresh network status"><svg><use href="#i-refresh"></use></svg><span>Refresh</span></button></div></header>
+      <div class="page-heading"><h1 id="page-title">Vineyard network</h1></div>
 
       <section class="page active" id="overview">
         <div class="hero vineyard-hero">
-          <div class="hero-copy"><span class="hero-label">VINEYARD OPERATIONS · PRIVATE LTE</span><h2>Every camera and field device, connected.</h2><p>One clear view of estate cameras, vineyard sensors, the LTE core, and the radio network that keeps them online.</p><div class="hero-state"><span class="pulse" id="hero-pulse"></span><b id="estate-health">Checking the estate network…</b></div></div>
-          <div class="estate-emblem"><img src="static/brand-icon.png" alt="Baiamonte vineyard and LTE tower emblem"></div>
+          <div class="hero-copy"><h2>Private LTE</h2><p>Estate cameras, vineyard sensors, LTE core and radio.</p></div>
+          <div class="hero-state" role="status"><span class="pulse" id="hero-pulse"></span><b id="estate-health">Checking the estate network…</b></div>
         </div>
         <div class="operations-strip" aria-label="Estate network summary">
           <div><small>ESTATE STATUS</small><b id="estate-status">Checking</b></div>

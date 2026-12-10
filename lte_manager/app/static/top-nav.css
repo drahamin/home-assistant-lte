@@ -1,0 +1,64 @@
+/* Compact operations chrome, matching the AIS and ADS-B top tabs. */
+.shell { display: block; --dashboard-gutter: clamp(12px, 2.5vw, 34px); }
+.dashboard-top { position: sticky; top: 0; z-index: 20; }
+.dashboard-top .masthead {
+  min-height: 54px;
+  height: auto;
+  gap: 12px;
+  padding: 5px var(--dashboard-gutter);
+  color: #fff;
+  background: #303030;
+  border-bottom: 1px solid rgba(212,175,55,.28);
+}
+.dashboard-top .brand { gap: 9px; padding: 0; border: 0; }
+.dashboard-top .brandmark { flex: none; width: 36px; height: 36px; border-radius: 8px; box-shadow: none; }
+.dashboard-top .brandmark img { border-radius: 7px; }
+.dashboard-top .brand small { color: var(--gold); margin-top: 2px; }
+.network-id { margin-inline-start: auto; color: #d3c9ba; font-size: 11px; }
+.network-id b { color: #fff; margin-inline-start: 5px; }
+.dashboard-top .header-tools { flex: none; gap: 6px; }
+.dashboard-top .last-check { color: #d3c9ba; }
+.dashboard-top .header-tools button {
+  display: inline-flex; align-items: center; justify-content: center;
+  height: 44px; min-width: 44px; padding: 0 9px;
+  color: #fff; background: var(--charcoal); border-color: rgba(212,175,55,.35); box-shadow: none;
+}
+.dashboard-top nav {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0;
+  padding: 0 var(--dashboard-gutter);
+  background: #171614;
+  border-bottom: 1px solid rgba(212,175,55,.28);
+}
+.dashboard-top .nav {
+  display: flex; align-items: center; justify-content: center;
+  min-height: 44px; gap: 7px; padding: 5px 4px;
+  font-size: 12px; line-height: 1.2; text-align: center;
+  white-space: normal; overflow: visible; border-radius: 0; color: #d3c9ba;
+}
+.dashboard-top .nav svg { flex: none; width: 15px; height: 15px; color: var(--gold); }
+.dashboard-top .nav.active { color: #fff; box-shadow: inset 0 -3px var(--gold); }
+.dashboard-top button:focus-visible { outline: 2px solid var(--gold); outline-offset: -3px; }
+.shell > main { padding: 0 var(--dashboard-gutter) 32px; }
+.page-heading { padding: 13px 0 10px; }
+.page-heading h1 { margin: 0; font-size: clamp(19px, 2.8vw, 24px); }
+.page { scroll-margin-top: 108px; }
+#overview .vineyard-hero { min-height: 0; padding: 12px 16px; gap: 8px 18px; flex-wrap: wrap; border-radius: 12px; }
+#overview .hero h2 { margin: 0 0 3px; font-size: 18px; line-height: 1.15; }
+#overview .hero p { margin: 0; font-size: 12px; line-height: 1.35; }
+#overview .hero-state { margin: 0; position: relative; z-index: 2; }
+.operations-strip { margin-top: 10px; }
+.operations-strip > div { padding: 9px 13px; }
+.quick-actions { margin-block: 12px; gap: 9px; }
+.quick-actions button { padding: 10px; }
+@media (max-width: 720px) { .network-id { display: none; } }
+@media (max-width: 620px) {
+  .dashboard-top { position: static; }
+  .page { scroll-margin-top: 0; }
+  .dashboard-top .nav { flex-direction: column; gap: 3px; font-size: 10px; min-height: 49px; }
+  .operations-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .operations-strip > div:nth-child(odd) { border-right: 1px solid var(--line); }
+  .operations-strip > div:nth-child(n+3) { border-bottom: 0; }
+  .quick-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

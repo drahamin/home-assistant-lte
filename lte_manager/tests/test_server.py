@@ -25,6 +25,19 @@ class AppTests(unittest.TestCase):
     def test_health(self):
         self.assertEqual(self.client.get("/health").status_code, 200)
 
+    def test_dashboard_renders_top_navigation_and_status_controls(self):
+        response = self.client.get("/")
+        self.assertEqual(response.status_code, 200)
+        html = response.get_data(as_text=True)
+        self.assertNotIn("<aside>", html)
+        self.assertLess(html.index('<nav aria-label="LTE sections">'), html.index("<main>"))
+        for page in ("overview", "ues", "bts", "sim", "diagnostics"):
+            self.assertIn(f'data-page="{page}"', html)
+        for control in ("last-checked", "theme-toggle", "refresh", "estate-health", "network-health-score"):
+            self.assertEqual(html.count(f'id="{control}"'), 1)
+        with self.client.get("/static/top-nav.css") as stylesheet:
+            self.assertEqual(stylesheet.status_code, 200)
+
     def test_rejects_bad_subscriber(self):
         response = self.client.post("/api/subscribers", json={"imsi": "bad"})
         self.assertEqual(response.status_code, 400)
